@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { About } from './components/About';
-import { Skills } from './components/Skills';
+import { Tools } from './components/Tools';
+import { Writing } from './components/Writing';
+import { ProfileCard } from './components/ProfileCard';
 import { Projects } from './components/Projects';
 import { Experience } from './components/Experience';
-import { Education } from './components/Education';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { ArticleList } from './components/articles/ArticleList';
@@ -13,6 +13,7 @@ import { ArticleView } from './components/articles/ArticleView';
 import { PrivacyPolicy } from './components/legal/PrivacyPolicy';
 import { TermsAndDisclaimer } from './components/legal/TermsAndDisclaimer';
 import { articles } from './data/articlesData';
+import { observeReveals, scrollToTarget } from './motion';
 
 function normalizePathname(pathname: string): string {
   // Normalize path ensuring consistent trailing slash comparison
@@ -31,33 +32,31 @@ export const App: React.FC = () => {
   });
 
   const navigate = (to: string) => {
-    // Handle hash links on home vs external paths
+    // Section on the homepage, from another page: switch page, then glide to it
     if (to.startsWith('/#')) {
       const hash = to.substring(1);
       window.history.pushState(null, '', to);
       setCurrentPath('/');
-      setTimeout(() => {
-        const el = document.querySelector(hash);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 50);
+      setTimeout(() => scrollToTarget(hash), 60);
       return;
     }
 
     if (to.startsWith('#')) {
-      const el = document.querySelector(to);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
+      scrollToTarget(to);
       return;
     }
 
     const normalized = normalizePathname(to);
     window.history.pushState(null, '', normalized);
     setCurrentPath(normalized);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTarget(0, true);
   };
+
+  // Start blur-in animations for whatever the current page rendered
+  useEffect(() => {
+    const id = requestAnimationFrame(() => observeReveals());
+    return () => cancelAnimationFrame(id);
+  }, [currentPath]);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -138,13 +137,17 @@ export const App: React.FC = () => {
     // 5. Default Home Page (Portfolio sections)
     return (
       <>
-        <Hero />
-        <About />
-        <Skills />
-        <Projects onNavigate={navigate} />
-        <Experience />
-        <Education />
-        <Contact />
+        <div className="container home-layout">
+          <ProfileCard />
+          <div className="home-main">
+            <Hero />
+            <Projects onNavigate={navigate} />
+            <Experience />
+            <Tools />
+            <Writing onNavigate={navigate} />
+            <Contact />
+          </div>
+        </div>
       </>
     );
   };

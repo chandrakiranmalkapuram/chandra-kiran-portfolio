@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { articles, authorProfile } from '../src/data/articlesData.ts';
+import { personalInfo, projects, experience, tools, education } from '../src/data/portfolioData.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -102,28 +103,25 @@ function injectMetadata(html: string, options: {
   return result;
 }
 
+/** Shared pill navigation used by every pre-rendered page (matches src/components/Navbar.tsx). */
+function siteNav(): string {
+  const links = [
+    ['Home', '/'],
+    ['Work', '/#projects'],
+    ['Experience', '/#experience'],
+    ['Tools', '/#tools'],
+    ['Articles', '/articles/'],
+    ['Contact', '/#contact']
+  ];
+  return `<header class="pill-nav-wrap" role="banner"><nav class="pill-nav" aria-label="Main navigation">${links
+    .map(([label, href]) => `<a href="${href}" class="pill-link"><span class="pill-label">${label}</span></a>`)
+    .join('')}</nav></header>`;
+}
+
 // 1. Generate /articles/index.html
 function generateArticlesIndex() {
   const articlesListHtml = `
-    <header class="navbar-header" role="banner">
-      <div class="container navbar-container">
-        <a href="/" class="navbar-brand">
-          <div class="navbar-logo-badge" aria-hidden="true">CK</div>
-          <div>
-            <span style="font-weight: 700;">Chandra Kiran</span>
-            <span class="navbar-domain" style="display: block;">chandrakiran.dev</span>
-          </div>
-        </a>
-        <nav class="navbar-links">
-          <a href="/#about" class="navbar-link">About</a>
-          <a href="/#skills" class="navbar-link">Skills</a>
-          <a href="/#projects" class="navbar-link">Projects</a>
-          <a href="/articles/" class="navbar-link active" style="color: var(--accent-cyan); font-weight: 600;">Articles</a>
-          <a href="/#experience" class="navbar-link">Experience</a>
-          <a href="/#contact" class="navbar-link">Contact</a>
-        </nav>
-      </div>
-    </header>
+    ${siteNav()}
     <main id="main-content">
       <div class="articles-page-container">
         <div class="section-header" style="text-align: left; max-width: 800px; margin-bottom: 2.5rem;">
@@ -211,24 +209,7 @@ function generateArticlesIndex() {
 function generateArticlePages() {
   for (const article of articles) {
     const articleBodyHtml = `
-      <header class="navbar-header" role="banner">
-        <div class="container navbar-container">
-          <a href="/" class="navbar-brand">
-            <div class="navbar-logo-badge" aria-hidden="true">CK</div>
-            <div>
-              <span style="font-weight: 700;">Chandra Kiran</span>
-              <span class="navbar-domain" style="display: block;">chandrakiran.dev</span>
-            </div>
-          </a>
-          <nav class="navbar-links">
-            <a href="/#about" class="navbar-link">About</a>
-            <a href="/#skills" class="navbar-link">Skills</a>
-            <a href="/#projects" class="navbar-link">Projects</a>
-            <a href="/articles/" class="navbar-link active" style="color: var(--accent-cyan); font-weight: 600;">Articles</a>
-            <a href="/#contact" class="navbar-link">Contact</a>
-          </nav>
-        </div>
-      </header>
+      ${siteNav()}
       <main id="main-content">
         <div class="article-reader-container">
           <nav aria-label="Breadcrumbs" class="breadcrumbs-nav">
@@ -353,17 +334,7 @@ function generateArticlePages() {
 // 3. Generate /privacy/index.html
 function generatePrivacyPage() {
   const privacyHtml = `
-    <header class="navbar-header" role="banner">
-      <div class="container navbar-container">
-        <a href="/" class="navbar-brand">
-          <div class="navbar-logo-badge" aria-hidden="true">CK</div>
-          <div>
-            <span style="font-weight: 700;">Chandra Kiran</span>
-            <span class="navbar-domain" style="display: block;">chandrakiran.dev</span>
-          </div>
-        </a>
-      </div>
-    </header>
+    ${siteNav()}
     <main id="main-content">
       <div class="article-reader-container">
         <nav aria-label="Breadcrumbs" class="breadcrumbs-nav">
@@ -438,17 +409,7 @@ function generatePrivacyPage() {
 // 4. Generate /terms/index.html
 function generateTermsPage() {
   const termsHtml = `
-    <header class="navbar-header" role="banner">
-      <div class="container navbar-container">
-        <a href="/" class="navbar-brand">
-          <div class="navbar-logo-badge" aria-hidden="true">CK</div>
-          <div>
-            <span style="font-weight: 700;">Chandra Kiran</span>
-            <span class="navbar-domain" style="display: block;">chandrakiran.dev</span>
-          </div>
-        </a>
-      </div>
-    </header>
+    ${siteNav()}
     <main id="main-content">
       <div class="article-reader-container">
         <nav aria-label="Breadcrumbs" class="breadcrumbs-nav">
@@ -517,169 +478,113 @@ function generateTermsPage() {
 
 // 5. Generate homepage pre-rendered fallback inside dist/index.html
 function generateHomepage() {
+  // Built from the same data as the React homepage so the two never drift apart.
+  const e = escapeHtml;
+  const job = experience[0];
+  const title = (bright: string, dim: string, id: string, tag = 'h2') =>
+    `<${tag} id="${id}" class="big-title"><span class="big-title-bright">${e(bright)}</span> <span class="big-title-dim">${e(dim)}</span></${tag}>`;
+
   const homepageFallbackHtml = `
-    <header class="navbar-header" role="banner">
-      <div class="container navbar-container">
-        <a href="/" class="navbar-brand">
-          <div class="navbar-logo-badge" aria-hidden="true">CK</div>
-          <div>
-            <span style="font-weight: 700;">Chandra Kiran</span>
-            <span class="navbar-domain" style="display: block;">chandrakiran.dev</span>
-          </div>
-        </a>
-        <nav class="navbar-links" aria-label="Main Navigation">
-          <a href="#about" class="navbar-link">About</a>
-          <a href="#skills" class="navbar-link">Skills</a>
-          <a href="#projects" class="navbar-link">Projects</a>
-          <a href="/articles/" class="navbar-link">Articles</a>
-          <a href="#experience" class="navbar-link">Experience</a>
-          <a href="#contact" class="navbar-link">Contact</a>
-        </nav>
-      </div>
+    <header class="pill-nav-wrap" role="banner">
+      <nav class="pill-nav" aria-label="Main navigation">
+        <a href="#top" class="pill-link"><span class="pill-label">Home</span></a>
+        <a href="#projects" class="pill-link"><span class="pill-label">Work</span></a>
+        <a href="#experience" class="pill-link"><span class="pill-label">Experience</span></a>
+        <a href="#tools" class="pill-link"><span class="pill-label">Tools</span></a>
+        <a href="/articles/" class="pill-link"><span class="pill-label">Articles</span></a>
+        <a href="#contact" class="pill-link"><span class="pill-label">Contact</span></a>
+      </nav>
     </header>
     <main id="main-content">
-      <div class="container" style="padding-top: 5rem; padding-bottom: 4rem;">
-        <section class="section" id="hero" aria-label="Introduction">
-          <div class="section-tag" style="width: fit-content; margin-bottom: 1rem;">
-            <span>📍 Greater London, UK · Open to Opportunities</span>
+      <div class="container home-layout">
+        <aside class="profile-card" aria-label="Profile">
+          <div class="profile-photo">
+            <img src="${personalInfo.photo}" alt="Portrait of ${e(personalInfo.name)}" width="675" height="900" />
           </div>
-          <h1 class="hero-name" style="font-size: 2.75rem; font-weight: 500; font-family: var(--font-serif); line-height: 1.2; margin-bottom: 0.75rem;">
-            Chandra Kiran Malkapuram
-          </h1>
-          <p style="font-size: 1.25rem; color: var(--accent-forest); font-weight: 600; margin-bottom: 1.5rem;">
-            AI &amp; Cloud / DevOps Engineer
-          </p>
-          <p style="font-size: 1.05rem; line-height: 1.7; color: var(--text-secondary); max-width: 780px; margin-bottom: 2rem;">
-            Early-career AI and Cloud/DevOps Engineer with hands-on experience designing and shipping production infrastructure on Microsoft Azure, containerised microservices, and conversational AI products using Google Gemini and modern web technologies. Currently pursuing an MSc in Cloud Computing at the University of East London.
-          </p>
-          <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem;">
-            <a href="/checkcharacter/" class="btn btn-primary">
-              <span>Check Character Tool</span>
-            </a>
-            <a href="/articles/" class="btn btn-secondary">
-              <span>Read Technical Articles</span>
-            </a>
-            <a href="https://github.com/chandrakiranmalkapuram" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              <span>GitHub</span>
-            </a>
-            <a href="https://www.linkedin.com/in/chandra-kiran-malkapuram/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              <span>LinkedIn</span>
-            </a>
+          <p class="profile-name">${e(personalInfo.preferredName)}</p>
+          <p class="profile-bio">${e(personalInfo.cardBio)}</p>
+          <p class="profile-meta">${e(personalInfo.location)} · <span class="profile-available">Open to work</span></p>
+          <div class="profile-socials">
+            <a href="${personalInfo.socials.github}">GitHub</a>
+            <a href="${personalInfo.socials.linkedin}">LinkedIn</a>
+            <a href="mailto:${personalInfo.email}">Email</a>
           </div>
-        </section>
+        </aside>
+        <div class="home-main">
+          <section id="hero" class="home-section hero" aria-labelledby="hero-title">
+            <h1 id="hero-title" class="big-title"><span class="sr-only">${e(personalInfo.name)} — </span><span class="big-title-bright">${e(personalInfo.heroTitle[0])}</span> <span class="big-title-dim">${e(personalInfo.heroTitle[1])}</span></h1>
+            <p class="hero-intro">${e(personalInfo.intro)}</p>
+            <dl class="stats">
+              ${personalInfo.stats.map((s) => `<div class="stat"><dt class="stat-label">${e(s.label)}</dt><dd class="stat-value">${e(s.value)}</dd></div>`).join('')}
+            </dl>
+          </section>
 
-        <section class="section" id="skills" aria-label="Core Competencies">
-          <div class="section-header" style="text-align: left; margin-bottom: 1.5rem;">
-            <h2 class="section-title" style="font-size: 1.75rem;">Core Competencies</h2>
-          </div>
-          <ul style="display: flex; flex-wrap: wrap; gap: 0.75rem; list-style: none; padding: 0; margin-bottom: 3rem;">
-            <li class="pill-tag">Cloud-Native Architecture</li>
-            <li class="pill-tag">CI/CD &amp; Deployment Automation</li>
-            <li class="pill-tag">Containerisation (Docker)</li>
-            <li class="pill-tag">Generative AI &amp; LLM Integration</li>
-            <li class="pill-tag">Full-Stack TypeScript &amp; Python</li>
-            <li class="pill-tag">Infrastructure Security</li>
-          </ul>
-        </section>
+          <section id="about" class="home-section statement" aria-label="About me">
+            <p class="statement-label">About me</p>
+            <p class="scroll-text">${e(personalInfo.statement)}</p>
+          </section>
 
-        <section class="section" id="projects" aria-label="Featured Projects &amp; Publications">
-          <div class="section-header" style="text-align: left; margin-bottom: 1.5rem;">
-            <h2 class="section-title" style="font-size: 1.75rem;">Featured Systems &amp; Technical Writing</h2>
-          </div>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
-            <article class="glass-card" style="padding: 1.5rem;">
-              <h3 style="font-size: 1.25rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.5rem; font-family: var(--font-serif);">
-                Check Character &amp; Voice Confusion Platform
-              </h3>
-              <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.25rem;">
-                High-volume stockroom shelf validation tool and voice confusion risk reporting system designed for warehouse voice picking operations.
-              </p>
-              <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-                <a href="/checkcharacter/" class="btn btn-primary btn-sm">Launch Tool</a>
-                <a href="/articles/check-character-calculation-algorithms/" class="btn btn-secondary btn-sm">Read Algorithm Guide</a>
-              </div>
-            </article>
-            <article class="glass-card" style="padding: 1.5rem;">
-              <h3 style="font-size: 1.25rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.5rem; font-family: var(--font-serif);">
-                CommitFlow AI
-              </h3>
-              <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.25rem;">
-                Autonomous Git-to-social engineering narrative engine powered by BullMQ, Redis, xAI Grok (grok-2-latest) with structured Zod schema validation, and LinkedIn v2 API publishing.
-              </p>
-              <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-                <a href="https://github.com/chandrakiranmalkapuram/commitflow-ai" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Source Code</a>
-              </div>
-            </article>
-            <article class="glass-card" style="padding: 1.5rem;">
-              <h3 style="font-size: 1.25rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.5rem; font-family: var(--font-serif);">
-                Create Rota
-              </h3>
-              <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.25rem;">
-                Multi-tenant enterprise workforce scheduling engine with Google OR-Tools shift constraint optimization, Argon2id hashing, and Alembic database tenancy isolation.
-              </p>
-              <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-                <a href="https://github.com/chandrakiranmalkapuram/create-rota" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Source Code</a>
-              </div>
-            </article>
-            <article class="glass-card" style="padding: 1.5rem;">
-              <h3 style="font-size: 1.25rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.5rem; font-family: var(--font-serif);">
-                Warehouse Voice Logistics &amp; Algorithms Hub
-              </h3>
-              <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.25rem;">
-                Comprehensive educational series covering modulo 26 &amp; 99 algorithms, acoustic confusion analysis, reverse indexing 67,600 locations, and offline-first warehouse architectures.
-              </p>
-              <div>
-                <a href="/articles/" class="btn btn-secondary btn-sm">Browse All 5 Articles</a>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section class="section" id="experience" aria-label="Professional Experience">
-          <div class="section-header" style="text-align: left; margin-bottom: 1.5rem;">
-            <h2 class="section-title" style="font-size: 1.75rem;">Professional Experience</h2>
-          </div>
-          <article class="glass-card" style="padding: 1.5rem; margin-bottom: 3rem;">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap;">
-              <div>
-                <h3 style="font-size: 1.25rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.25rem; font-family: var(--font-serif);">DevOps / Cloud Engineering Intern</h3>
-                <div style="color: var(--accent-forest); font-weight: 600;">Cerevyn Solutions · Remote</div>
-              </div>
-              <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted);">June–July 2026</div>
-            </div>
-            <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; margin: 1rem 0;">
-              Owned the delivery of production cloud infrastructure for CerevakyaNet, an enterprise multilingual text-to-speech application supporting 22 Indian languages plus English on Microsoft Azure.
-            </p>
-            <ul style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; margin-left: 1.25rem;">
-              <li>Designed and implemented an automated end-to-end CI/CD deployment pipeline in GitHub Actions.</li>
-              <li>Containerised backend Python services using distroless Docker images on Azure Container Apps.</li>
-              <li>Configured Azure Static Web Apps, custom domain SSL bindings, and Azure Database for PostgreSQL.</li>
+          <section id="projects" class="home-section" aria-labelledby="projects-title">
+            ${title('Recent', 'Projects', 'projects-title')}
+            <ul class="row-list">
+              ${projects.map((p) => `
+              <li class="timeline-row">
+                <h3 class="row-title">${e(p.title)}</h3>
+                <p class="row-sub">${e(p.summary)}</p>
+                ${p.problem ? `<p class="timeline-text"><strong>Problem:</strong> ${e(p.problem)}</p><p class="timeline-text"><strong>What I built:</strong> ${e(p.solution ?? '')}</p>` : ''}
+                <p class="timeline-date">
+                  ${p.liveUrl ? `<a href="${p.liveUrl}">Try it live</a> · ` : ''}
+                  ${p.guideUrl ? `<a href="${p.guideUrl}">How it works</a> · ` : ''}
+                  ${p.githubUrl ? `<a href="${p.githubUrl}">View code</a>` : ''}
+                </p>
+              </li>`).join('')}
             </ul>
-          </article>
-        </section>
+          </section>
 
-        <section class="section" id="contact" aria-label="Contact">
-          <div class="section-header" style="text-align: left; margin-bottom: 1rem;">
-            <h2 class="section-title" style="font-size: 1.75rem;">Contact &amp; Connect</h2>
-          </div>
-          <p style="color: var(--text-secondary); margin-bottom: 1rem;">
-            Open for engineering collaborations and opportunities. Contact directly at
-            <a href="mailto:chandrakiranmalkapuram@gmail.com" style="color: var(--text-accent);">chandrakiranmalkapuram@gmail.com</a>.
-          </p>
-        </section>
+          <section id="experience" class="home-section" aria-labelledby="experience-title">
+            ${title('Work &', 'Education', 'experience-title')}
+            <ul class="row-list">
+              <li class="timeline-row">
+                <h3 class="row-title">${e(job.company)}</h3>
+                <p class="timeline-role">${e(job.role)} · ${e(job.location)}</p>
+                <p class="timeline-text">${e(job.summary)}</p>
+                <ul class="timeline-points">${job.achievements.map((a) => `<li>${e(a)}</li>`).join('')}</ul>
+                <p class="timeline-date">${e(job.period)}</p>
+              </li>
+              ${education.map((ed) => `<li class="timeline-row"><h3 class="row-title">${e(ed.institution)}</h3><p class="timeline-role">${e(ed.degree)} · ${e(ed.location)}</p><p class="timeline-date">${e(ed.period)}</p></li>`).join('')}
+            </ul>
+          </section>
+
+          <section id="tools" class="home-section" aria-labelledby="tools-title">
+            ${title('Tools', 'I use', 'tools-title')}
+            <ul class="tools-grid">
+              ${tools.map((t) => `<li class="tool"><span><span class="tool-name">${e(t.name)}</span><span class="tool-use">${e(t.use)}</span></span></li>`).join('')}
+            </ul>
+          </section>
+
+          <section id="writing" class="home-section" aria-labelledby="writing-title">
+            ${title('Latest', 'Writing', 'writing-title')}
+            <ul class="row-list">
+              ${articles.map((a) => `<li><a href="/articles/${a.slug}/" class="article-row"><span class="row-title">${e(a.title)}</span><span class="row-sub">${e(a.summary)}</span></a></li>`).join('')}
+            </ul>
+          </section>
+
+          <section id="contact" class="home-section" aria-labelledby="contact-title">
+            ${title('Let’s work', 'Together', 'contact-title')}
+            <p class="section-hint">Open to full-time cloud, DevOps and software roles in the UK. Write to me at <a href="mailto:${personalInfo.email}">${e(personalInfo.email)}</a>.</p>
+          </section>
+        </div>
       </div>
     </main>
     <footer class="footer" role="contentinfo">
-      <div class="container">
-        <div class="footer-nav-links" style="margin-bottom: 1.5rem;">
-          <a href="/articles/" class="footer-nav-link">Articles</a> ·
-          <a href="/privacy/" class="footer-nav-link">Privacy Policy</a> ·
-          <a href="/terms/" class="footer-nav-link">Terms of Use</a> ·
-          <a href="/checkcharacter/" class="footer-nav-link">Check Character Tool</a>
-        </div>
-        <div class="footer-bottom">
-          <div>&copy; 2026 Chandra Kiran Malkapuram. All rights reserved.</div>
-        </div>
+      <div class="container footer-inner">
+        <p>&copy; ${new Date().getFullYear()} ${e(personalInfo.name)}</p>
+        <nav class="footer-nav-links" aria-label="Footer navigation">
+          <a href="/articles/" class="footer-nav-link">Articles</a>
+          <a href="/privacy/" class="footer-nav-link">Privacy</a>
+          <a href="/terms/" class="footer-nav-link">Terms</a>
+          <a href="/checkcharacter/" class="footer-nav-link">Check Character</a>
+        </nav>
       </div>
     </footer>
   `;
