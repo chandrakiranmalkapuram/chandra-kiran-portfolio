@@ -1,29 +1,34 @@
+export type ProjectVisual = 'check-character' | 'commitflow' | 'rota' | 'retail-ai';
+
+export type ProjectIcon = 'scan' | 'git' | 'calendar' | 'chat' | 'map' | 'eye' | 'mail';
+
 export interface Project {
   id: string;
+  /** Icon shown on the project's thumbnail tile */
+  icon: ProjectIcon;
   title: string;
-  subtitle: string;
-  description: string;
-  detailedDescription?: string;
-  category: 'ai-fullstack' | 'cloud-devops' | 'ml-research' | 'frontend';
-  categoryLabel?: string;
+  /** Short plain-English label, e.g. "Warehouse tool" */
+  kind: string;
+  /** One sentence anyone can understand */
+  summary: string;
+  problem?: string;
+  solution?: string;
   featured: boolean;
+  /** Small illustration shown on featured cards */
+  visual?: ProjectVisual;
   tags: string[];
   githubUrl?: string;
   liveUrl?: string;
-  highlights: string[];
-  status?: string;
-  problem?: string;
-  solution?: string;
+  guideUrl?: string;
+  live?: boolean;
 }
 
-export interface SkillCategory {
-  title: string;
-  icon: string;
-  skills: {
-    name: string;
-    level?: string;
-    tag?: string;
-  }[];
+export type ToolIcon = 'cloud' | 'container' | 'workflow' | 'code' | 'braces' | 'atom' | 'server' | 'database' | 'bot';
+
+export interface Tool {
+  name: string;
+  use: string;
+  icon: ToolIcon;
 }
 
 export interface ExperienceItem {
@@ -32,8 +37,7 @@ export interface ExperienceItem {
   company: string;
   location: string;
   period: string;
-  type: string;
-  description: string;
+  summary: string;
   achievements: string[];
   technologies: string[];
 }
@@ -44,31 +48,24 @@ export interface EducationItem {
   institution: string;
   location: string;
   period: string;
-  status?: string;
-  modules: string[];
-  description?: string;
-}
-
-export interface SocialLink {
-  name: string;
-  url: string;
-  username: string;
-  icon: string;
 }
 
 export interface PersonalInfo {
   name: string;
   preferredName: string;
   title: string;
-  badge: string;
-  tagline: string;
+  /** Big two-tone hero heading: first line bright, second line dim */
+  heroTitle: [string, string];
+  cardBio: string;
+  /** Short personal statement that 'writes itself' as you scroll */
+  statement: string;
+  intro: string;
+  photo: string;
   domain: string;
   email: string;
   location: string;
-  availability: string;
-  shortBio: string;
-  fullBio: string[];
-  coreCompetencies: string[];
+  stats: { value: string; label: string }[];
+  focus: { title: string; text: string; href: string; tone: 'violet' | 'mint' }[];
   socials: {
     github: string;
     linkedin: string;

@@ -1,111 +1,53 @@
-import { ArrowDown, Mail, ExternalLink } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './Icons';
-import { HeroArchitectureVisual } from './HeroArchitectureVisual';
+import React from 'react';
+import { ArrowUpRight, Cloud, Bot } from 'lucide-react';
+import { BigTitle } from './BigTitle';
+import { CountUp } from './motion/CountUp';
+import { ScrollText } from './motion/ScrollText';
+import { delay } from './motion/delay';
 import { personalInfo } from '../data/portfolioData';
 
 export const Hero: React.FC = () => {
+  const [bright, dim] = personalInfo.heroTitle;
+
   return (
-    <section id="hero" className="hero-section" aria-label="Introduction">
-      <div className="container">
-        <div className="hero-content">
-          {/* Editorial Split Composition */}
-          <div className="hero-split-grid">
-            {/* Left: Professional Introduction & Calls to Action */}
-            <div className="hero-content-left">
-              {/* Status Indicator */}
-              <div className="hero-status-badge">
-                <span className="hero-status-dot" aria-hidden="true" />
-                <span>{personalInfo.badge}</span>
-              </div>
+    <>
+      <section id="hero" className="home-section hero" aria-labelledby="hero-title">
+        <BigTitle id="hero-title" as="h1" srPrefix={`${personalInfo.name} —`} bright={bright} dim={dim} />
+        <p className="hero-intro" data-reveal style={delay(0, 0, 350)}>
+          {personalInfo.intro}
+        </p>
 
-              <div className="hero-greeting">
-                Software Engineer · Cloud &amp; Applied AI
-              </div>
-
-              {/* Name & Title */}
-              <h1 className="hero-name">
-                {personalInfo.name}
-              </h1>
-
-              <p className="hero-tagline">
-                {personalInfo.tagline}
-              </p>
-
-              {/* Core Engineering Focus Areas */}
-              <div className="hero-domains-row" aria-label="Core Engineering Domains">
-                <span className="domain-pill">Cloud Computing</span>
-                <span className="domain-pill">DevOps &amp; CI/CD</span>
-                <span className="domain-pill">Software Engineering</span>
-                <span className="domain-pill">Applied AI Systems</span>
-              </div>
-
-              <p className="hero-bio">
-                {personalInfo.shortBio}
-              </p>
-
-              {/* Call to Actions */}
-              <div className="hero-actions">
-                <a href="#projects" className="btn btn-primary" id="hero-view-projects-btn">
-                  <span>Explore Selected Projects</span>
-                  <ArrowDown size={15} />
-                </a>
-
-                <a href="#contact" className="btn btn-secondary" id="hero-contact-btn">
-                  <Mail size={15} />
-                  <span>Get in Touch</span>
-                </a>
-
-                <a
-                  href={personalInfo.socials.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-secondary"
-                  aria-label="GitHub Profile"
-                >
-                  <GithubIcon size={16} />
-                  <span>GitHub</span>
-                  <ExternalLink size={13} style={{ opacity: 0.6 }} />
-                </a>
-
-                <a
-                  href={personalInfo.socials.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-secondary"
-                  aria-label="LinkedIn Profile"
-                >
-                  <LinkedinIcon size={16} />
-                  <span>LinkedIn</span>
-                  <ExternalLink size={13} style={{ opacity: 0.6 }} />
-                </a>
-              </div>
+        <dl className="stats">
+          {personalInfo.stats.map((s, i) => (
+            <div key={s.label} className="stat" data-reveal style={delay(i, 120, 500)}>
+              <dt className="stat-label">{s.label}</dt>
+              <dd className="stat-value">
+                <CountUp value={s.value} />
+              </dd>
             </div>
+          ))}
+        </dl>
 
-            {/* Right: Restrained Technical Architecture & CI/CD Blueprint */}
-            <div className="hero-technical-showcase">
-              <HeroArchitectureVisual />
-            </div>
-          </div>
-
-          {/* Architecture Specifications Grid */}
-          <div className="hero-stats-row">
-            <div className="stat-item" data-index="01 / CLOUD & DEVOPS">
-              <span className="stat-value">Azure Cloud &amp; Containers</span>
-              <span className="stat-label">Hands-on internship &amp; project experience in CI/CD, ACR, and Container Apps</span>
-            </div>
-
-            <div className="stat-item" data-index="02 / APPLIED AI & SYSTEMS">
-              <span className="stat-value">Grounded LLM Integrations</span>
-              <span className="stat-label">Conversational retail intelligence &amp; acoustic confusion mitigation</span>
-            </div>
-
-            <div className="stat-item" data-index="03 / EDUCATION & RESEARCH">
-              <span className="stat-value">MSc in Cloud Computing</span>
-              <span className="stat-label">University of East London · London, United Kingdom</span>
-            </div>
-          </div>
+        <div className="focus-grid">
+          {personalInfo.focus.map((f, i) => (
+            <a key={f.title} href={f.href} className={`focus-card focus-${f.tone}`} data-reveal style={delay(i, 150, 650)}>
+              {f.tone === 'violet' ? <Cloud size={26} aria-hidden="true" /> : <Bot size={26} aria-hidden="true" />}
+              <span className="focus-title">{f.title}</span>
+              <span className="focus-text">{f.text}</span>
+              <span className="focus-arrow" aria-hidden="true">
+                <ArrowUpRight size={18} />
+              </span>
+            </a>
+          ))}
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section id="about" className="home-section statement" aria-label="About me">
+        <p className="statement-label" data-reveal>
+          About me
+        </p>
+        <ScrollText text={personalInfo.statement} className="statement-text" />
+      </section>
+    </>
   );
 };
