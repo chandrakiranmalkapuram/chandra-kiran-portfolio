@@ -368,7 +368,7 @@ function generatePrivacyPage() {
           </section>
           <section class="article-section">
             <h2>4. Cookies and Tracking Technologies</h2>
-            <p><strong>The Website sets cookies only when you sign in to use the contact form.</strong> These are strictly necessary, first-party cookies: a short-lived security cookie during sign-in and a signed session cookie (up to 2 hours) holding the name and verified email address received from Google or GitHub. Messages are emailed directly and not stored. No analytics tracking suites (such as Google Analytics) are loaded on this portfolio.</p>
+            <p><strong>The Website sets cookies only when you sign in to use the contact form.</strong> These are strictly necessary, first-party cookies: a short-lived security cookie during sign-in and a signed session cookie (up to 2 hours) holding the name and verified email address received from Google or GitHub. Messages are emailed directly and not stored. For visitor statistics we use Cloudflare Web Analytics, which is cookie-free and records only aggregate page views; no other analytics suites (such as Google Analytics) are loaded.</p>
           </section>
           <section class="article-section">
             <h2>5. Data Controller &amp; Your Rights</h2>
