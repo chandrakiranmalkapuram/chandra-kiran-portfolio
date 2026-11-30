@@ -57,6 +57,23 @@ export async function handleContactApi(request: Request, env: ContactEnv, url: U
     const callback = path.match(/^\/api\/auth\/(google|github)\/callback$/);
     if (callback && request.method === 'GET') return await finishSignIn(callback[1] as Provider, request, env, url);
 
+    // Which sign-in options are ready (yes/no only, never the values)
+    if (path === '/api/auth/status' && request.method === 'GET') {
+      const session = Boolean(env.SESSION_SECRET && env.SESSION_SECRET.length >= 32);
+      return json({
+        google: session && Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
+        github: session && Boolean(env.GITHUB_CLIENT_ID && env.GITHUB_CLIENT_SECRET),
+        checks: {
+          sessionSecret: session,
+          googleClientId: Boolean(env.GOOGLE_CLIENT_ID),
+          googleClientSecret: Boolean(env.GOOGLE_CLIENT_SECRET),
+          githubClientId: Boolean(env.GITHUB_CLIENT_ID),
+          githubClientSecret: Boolean(env.GITHUB_CLIENT_SECRET),
+          email: Boolean(env.CONTACT_EMAIL && env.CONTACT_FROM && env.CONTACT_TO)
+        }
+      });
+    }
+
     if (path === '/api/auth/me' && request.method === 'GET') {
       const session = await readSession(request, env);
       if (!session) return json({ error: 'Not signed in' }, 401);

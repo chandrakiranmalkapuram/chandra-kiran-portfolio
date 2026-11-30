@@ -1448,3 +1448,7 @@ html.lenis body {
     animation: none;
   }
 }
+
+.signin-buttons.single {
+  grid-template-columns: minmax(0, 1fr);
+}
