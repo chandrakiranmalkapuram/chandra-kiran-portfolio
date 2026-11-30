@@ -50,7 +50,7 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onNavigate }) => {
         </div>
         <h1 className="article-title">Privacy Policy</h1>
         <p className="article-subtitle">
-          Last Updated: 16 October 2026 · Effective Date: 16 October 2026
+          Last Updated: 30 November 2026 · Effective Date: 30 November 2026
         </p>
       </header>
 
@@ -76,6 +76,9 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onNavigate }) => {
             </li>
             <li>
               <strong>Direct Communications:</strong> If you voluntarily send an email to {personalInfo.email}, we receive your email address and any message content you include. This information is used solely to respond to your inquiry and is never shared, rented, or sold. This site does not operate automated mailing lists or marketing databases.
+            </li>
+            <li>
+              <strong>Contact Form Sign-In:</strong> To send a message through the contact form, you sign in with Google or GitHub. We receive only your name and verified email address from that provider (we never see your password), so that your message can be delivered to {personalInfo.email} with your address set as the reply-to. Your message is emailed directly and is not stored in any database on this Website. You can sign out at any time with the “Not you?” link on the form.
             </li>
             <li>
               <strong>Crowd-Sourced Reports (Check Character):</strong> Public submissions to the Voice Confusion Risk system submit user-provided descriptions of warehouse speech recognition errors. These community observations do not require user account registration.
@@ -112,7 +115,7 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onNavigate }) => {
         <section className="article-section">
           <h2 className="article-section-heading">4. Cookies and Tracking Technologies</h2>
           <p className="article-paragraph">
-            <strong>The portfolio website itself does not set any first-party or third-party cookies.</strong> No analytics tracking suites (such as Google Analytics) are loaded on this portfolio. If third-party advertising partners are enabled in the future, cookie usage will be governed by the disclosures in Section 3 above.
+            <strong>The Website sets cookies only when you sign in to use the contact form.</strong> These are strictly necessary, first-party cookies: a short-lived security cookie during sign-in (deleted after 10 minutes or on completion) and a signed session cookie holding your name and email for up to 2 hours so you can send your message. No analytics tracking suites (such as Google Analytics) are loaded on this portfolio. If third-party advertising partners are enabled in the future, cookie usage will be governed by the disclosures in Section 3 above.
           </p>
         </section>
 

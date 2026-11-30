@@ -57,3 +57,7 @@ vite.config.ts.timestamp-*
 *.njsproj
 *.sln
 *.sw?
+
+# Local Worker secrets
+.dev.vars
+.dev.vars.*

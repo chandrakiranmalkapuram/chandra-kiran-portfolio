@@ -120,7 +120,7 @@ All personal data, skills, projects, and work history live in **one centralized 
 `src/data/portfolioData.ts`
 
 To change or add a project, adjust your bio, or update your live links:
-1. Edit [`src/data/portfolioData.ts`](file:///Users/chandrakiran/.gemini/antigravity-ide/scratch/chandrakiran-dev/src/data/portfolioData.ts).
+1. Edit [`src/data/portfolioData.ts`](src/data/portfolioData.ts).
 2. Commit and push:
    ```bash
    git add src/data/portfolioData.ts
@@ -128,3 +128,63 @@ To change or add a project, adjust your bio, or update your live links:
    git push origin main
    ```
 3. Cloudflare Pages automatically rebuilds and deploys the updates live in seconds.
+
+---
+
+## 7. Contact Form Setup (Sign in with Google / GitHub → email)
+
+The contact form sends messages straight to your inbox. Visitors sign in with
+Google or GitHub first, so every message has a real, verified reply address.
+The code is ready; these one-time steps connect it to your accounts.
+
+### Step 7.1: Turn on Cloudflare Email Routing
+1. Cloudflare dashboard → **chandrakiran.dev** → **Email** → **Email Routing** → **Get started**.
+2. Let Cloudflare add the MX and TXT DNS records it suggests.
+3. Under **Destination addresses**, add `chandrakiranmalkapuram@gmail.com` and click the verification link Cloudflare emails you.
+
+The Worker sends as `contact@chandrakiran.dev`. You don't need a mailbox for it;
+it only has to be on a domain with Email Routing turned on.
+
+### Step 7.2: Create the Google sign-in app
+1. Go to <https://console.cloud.google.com/apis/credentials> (create a project if asked).
+2. **OAuth consent screen**: User type **External**; app name `chandrakiran.dev`; add your email; scopes `openid`, `email`, `profile`. Then **Publish app** (these basic scopes need no Google review).
+3. **Credentials** → **Create credentials** → **OAuth client ID** → **Web application**.
+4. **Authorised redirect URI**: `https://chandrakiran.dev/api/auth/google/callback`
+5. Copy the **Client ID** and **Client secret**.
+
+### Step 7.3: Create the GitHub sign-in app
+1. Go to <https://github.com/settings/developers> → **OAuth Apps** → **New OAuth App**.
+2. Homepage URL: `https://chandrakiran.dev`
+3. Authorization callback URL: `https://chandrakiran.dev/api/auth/github/callback`
+4. Register, then **Generate a new client secret**. Copy the **Client ID** and **secret**.
+
+### Step 7.4: Save the secrets in Cloudflare
+Run these from the project folder; each one asks you to paste the value:
+
+```bash
+npx wrangler secret put GOOGLE_CLIENT_ID
+npx wrangler secret put GOOGLE_CLIENT_SECRET
+npx wrangler secret put GITHUB_CLIENT_ID
+npx wrangler secret put GITHUB_CLIENT_SECRET
+openssl rand -base64 48 | npx wrangler secret put SESSION_SECRET
+```
+
+### Step 7.5: Deploy and test
+```bash
+npm run build && npm run deploy
+```
+Open <https://chandrakiran.dev/#contact>, type a message, click **Send**, sign in, then click **Send** again. The email arrives from `contact@chandrakiran.dev`; pressing **Reply** answers the visitor directly.
+
+Until these steps are done the site still works: the sign-in buttons show
+"Sign-in isn't available right now. Please email me directly instead."
+
+### Testing locally
+Create a `.dev.vars` file (already git-ignored) with the five secrets above, then:
+
+```bash
+npm run build && npx wrangler dev
+```
+
+For local sign-in, create a second Google client / GitHub OAuth app whose
+callback uses `http://localhost:8787/api/auth/<google|github>/callback`.
+Emails aren't really sent locally; Wrangler saves them as `.eml` files and prints the path.
