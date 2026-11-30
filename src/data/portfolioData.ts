@@ -106,8 +106,13 @@ export const projects: Project[] = [
     title: 'Location Recovery Assistant',
     kind: 'System design',
     featured: false,
+    visual: 'location-recovery',
     summary:
       'A design for a tool that suggests where misplaced warehouse stock most likely is, based on which location codes sound alike.',
+    problem:
+      'When a shelf code is mistyped or misheard, stock ends up in the wrong place and picks get cancelled.',
+    solution:
+      'A read-only design that ranks the most likely real locations by how alike the codes look and sound, so staff can find stock without touching live inventory.',
     tags: ['System design', 'FastAPI', 'PostgreSQL'],
     githubUrl: 'https://github.com/chandrakiranmalkapuram/Argos-check-character'
   },
@@ -117,8 +122,13 @@ export const projects: Project[] = [
     title: 'Diabetic Retinopathy Detection',
     kind: 'Machine learning research',
     featured: false,
+    visual: 'retinopathy',
     summary:
       'Combines three machine-learning models to spot signs of eye disease in retinal photos more reliably than any one model alone.',
+    problem:
+      'A single machine-learning model can be unreliable at spotting the small signs of eye disease across different retinal photos.',
+    solution:
+      'Extracted texture features from the APTOS 2019 retinal images, then combined CNN, SVM and neural-network predictions with fuzzy fusion for steadier results.',
     tags: ['Python', 'CNN', 'SVM', 'scikit-learn'],
     githubUrl:
       'https://github.com/chandrakiranmalkapuram/A-Novel-Fused-Machine-Learning-Framework-For-Prediction-of-Diabetic-Retinopathy'
@@ -129,8 +139,13 @@ export const projects: Project[] = [
     title: 'Digital Wedding Invitation',
     kind: 'Front-end craft',
     featured: false,
+    visual: 'invitation',
     summary:
       'A hand-built, mobile-first invitation in a South Indian temple style, with a scratch-to-reveal card. No frameworks.',
+    problem:
+      'Digital invitations are often heavy, full of tracking scripts, and awkward to use on phones.',
+    solution:
+      'Hand-built in plain HTML, CSS and JavaScript: a temple-style design, a scratch-to-reveal card, and background music that follows mobile browser rules.',
     tags: ['HTML', 'CSS', 'JavaScript', 'Canvas'],
     githubUrl: 'https://github.com/chandrakiranmalkapuram/Wedding-invitation-in-2-min'
   }

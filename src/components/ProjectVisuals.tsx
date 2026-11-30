@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, GitCommitHorizontal, Sparkles, UserCheck, Volume2 } from 'lucide-react';
+import { ArrowRight, GitCommitHorizontal, Merge, Sparkles, UserCheck, Volume2 } from 'lucide-react';
 import type { ProjectVisual } from '../types';
 
 /**
@@ -95,11 +95,60 @@ const RetailAi: React.FC = () => (
   </div>
 );
 
+const LocationRecovery: React.FC = () => (
+  <div className="viz viz-recovery">
+    <div className="viz-col">
+      <span className="viz-label">Misheard code</span>
+      <span className="recovery-input">08-D-14</span>
+    </div>
+    <ArrowRight className="viz-arrow" size={20} />
+    <ol className="recovery-list">
+      <li className="recovery-top">
+        <span className="recovery-code">08-T-14</span>
+        <span className="recovery-score">Most likely</span>
+      </li>
+      <li>
+        <span className="recovery-code">08-B-14</span>
+        <span className="recovery-score">Possible</span>
+      </li>
+    </ol>
+  </div>
+);
+
+const Retinopathy: React.FC = () => (
+  <div className="viz viz-fusion">
+    <div className="fusion-models">
+      {['CNN', 'SVM', 'Neural net'].map((m) => (
+        <span key={m} className="fusion-model">{m}</span>
+      ))}
+    </div>
+    <Merge className="viz-arrow fusion-merge" size={22} />
+    <div className="viz-col">
+      <span className="fusion-result">Combined result</span>
+      <span className="viz-label">Fuzzy fusion</span>
+    </div>
+  </div>
+);
+
+const Invitation: React.FC = () => (
+  <div className="viz viz-invite">
+    <div className="invite-card">
+      <span className="invite-small">Together with their families</span>
+      <span className="invite-big">Save the date</span>
+      <span className="invite-scratch" />
+    </div>
+    <span className="viz-label">Scratch to reveal</span>
+  </div>
+);
+
 const visuals: Record<ProjectVisual, React.FC> = {
   'check-character': CheckCharacter,
   commitflow: CommitFlow,
   rota: Rota,
-  'retail-ai': RetailAi
+  'retail-ai': RetailAi,
+  'location-recovery': LocationRecovery,
+  retinopathy: Retinopathy,
+  invitation: Invitation
 };
 
 export const ProjectVisualPanel: React.FC<{ visual: ProjectVisual }> = ({ visual }) => {

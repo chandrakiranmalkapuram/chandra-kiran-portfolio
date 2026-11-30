@@ -1,4 +1,4 @@
-export type ProjectVisual = 'check-character' | 'commitflow' | 'rota' | 'retail-ai';
+export type ProjectVisual = 'check-character' | 'commitflow' | 'rota' | 'retail-ai' | 'location-recovery' | 'retinopathy' | 'invitation';
 
 export type ProjectIcon = 'scan' | 'git' | 'calendar' | 'chat' | 'map' | 'eye' | 'mail';
 
