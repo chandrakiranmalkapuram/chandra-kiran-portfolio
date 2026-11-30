@@ -1,6 +1,6 @@
-export type ProjectVisual = 'check-character' | 'commitflow' | 'rota' | 'retail-ai' | 'location-recovery' | 'retinopathy' | 'invitation';
+export type ProjectVisual = 'check-character' | 'commitflow' | 'rota' | 'retail-ai' | 'location-recovery' | 'retinopathy' | 'invitation' | 'orbit';
 
-export type ProjectIcon = 'scan' | 'git' | 'calendar' | 'chat' | 'map' | 'eye' | 'mail';
+export type ProjectIcon = 'scan' | 'git' | 'calendar' | 'chat' | 'map' | 'eye' | 'mail' | 'orbit';
 
 export interface Project {
   id: string;
@@ -48,6 +48,8 @@ export interface EducationItem {
   institution: string;
   location: string;
   period: string;
+  /** Optional one-line detail, e.g. modules or dissertation */
+  note?: string;
 }
 
 export interface PersonalInfo {

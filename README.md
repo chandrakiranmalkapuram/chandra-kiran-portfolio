@@ -31,7 +31,7 @@
 
 This repository is the source code of my personal website, **[chandrakiran.dev](https://chandrakiran.dev)**.
 
-I'm a cloud and DevOps engineer studying for an MSc in Cloud Computing at the University of East London. I take software from "it works on my laptop" to running reliably in the cloud, and I build practical AI tools for everyday problems in retail and warehouse work.
+I'm a DevOps engineer with 2+ years of experience running production apps on Microsoft Azure, now studying for an MSc in Cloud Computing at the University of East London. I take software from "it works on my laptop" to running reliably in the cloud, and I build practical AI tools for everyday problems in retail and warehouse work.
 
 **➡️ The quickest way to see my work is the website: [chandrakiran.dev](https://chandrakiran.dev)**
 
@@ -44,6 +44,7 @@ I'm a cloud and DevOps engineer studying for an MSc in Cloud Computing at the Un
 | **Check Character** | Helps warehouse staff confirm they're at the right shelf when picking with voice headsets. | [**Try it live**](https://chandrakiran.dev/checkcharacter/) · [Code](https://github.com/chandrakiranmalkapuram/Argos-check-character) |
 | **CommitFlow AI** | Turns a developer's code changes into ready-to-publish LinkedIn posts, with human approval. | [Code](https://github.com/chandrakiranmalkapuram/commitflow-ai) |
 | **Create Rota** | Builds staff shift rotas automatically, keeping each organisation's data separate. | [Code](https://github.com/chandrakiranmalkapuram/create-rota) |
+| **ORBIT** | A private, offline Mac app that converts, compresses and unpacks files, with automated GitHub Actions releases. | [Code](https://github.com/chandrakiranmalkapuram/orbit) |
 | **Retail AI Assistant** | A chat assistant that answers shop-floor product questions from a checked catalogue. | [Code](https://github.com/chandrakiranmalkapuram/retail-ai-assistant) |
 | **Diabetic Retinopathy Detection** | Combines three ML models to spot eye disease in retinal photos more reliably. | [Code](https://github.com/chandrakiranmalkapuram/A-Novel-Fused-Machine-Learning-Framework-For-Prediction-of-Diabetic-Retinopathy) |
 | **Digital Wedding Invitation** | A hand-built, framework-free invitation with a scratch-to-reveal card. | [Live](https://chandrakiranmalkapuram.github.io/Wedding-invitation-in-2-min/) · [Code](https://github.com/chandrakiranmalkapuram/Wedding-invitation-in-2-min) |

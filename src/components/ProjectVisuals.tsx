@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, GitCommitHorizontal, Merge, Sparkles, UserCheck, Volume2 } from 'lucide-react';
+import { ArrowRight, FileCheck2, GitCommitHorizontal, Images, Merge, MousePointerClick, Sparkles, UserCheck, Volume2, WifiOff } from 'lucide-react';
 import type { ProjectVisual } from '../types';
 
 /**
@@ -141,6 +141,32 @@ const Invitation: React.FC = () => (
   </div>
 );
 
+const OrbitApp: React.FC = () => {
+  const steps = [
+    { icon: <Images size={20} />, text: 'Drop your files' },
+    { icon: <MousePointerClick size={20} />, text: 'Pick “Combine to PDF”' },
+    { icon: <FileCheck2 size={20} />, text: 'Saved beside the originals' }
+  ];
+  return (
+    <div className="viz viz-orbit">
+      <div className="viz-flow">
+        {steps.map((step, i) => (
+          <React.Fragment key={step.text}>
+            {i > 0 && <ArrowRight className="viz-arrow" size={18} />}
+            <div className="viz-step">
+              <span className="viz-step-icon">{step.icon}</span>
+              <span>{step.text}</span>
+            </div>
+          </React.Fragment>
+        ))}
+      </div>
+      <span className="orbit-offline">
+        <WifiOff size={14} /> Offline · nothing leaves your Mac
+      </span>
+    </div>
+  );
+};
+
 const visuals: Record<ProjectVisual, React.FC> = {
   'check-character': CheckCharacter,
   commitflow: CommitFlow,
@@ -148,7 +174,8 @@ const visuals: Record<ProjectVisual, React.FC> = {
   'retail-ai': RetailAi,
   'location-recovery': LocationRecovery,
   retinopathy: Retinopathy,
-  invitation: Invitation
+  invitation: Invitation,
+  orbit: OrbitApp
 };
 
 export const ProjectVisualPanel: React.FC<{ visual: ProjectVisual }> = ({ visual }) => {

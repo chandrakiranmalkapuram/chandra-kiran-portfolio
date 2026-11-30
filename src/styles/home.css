@@ -1624,3 +1624,28 @@ html.lenis body {
     padding: 0.6rem 0.75rem;
   }
 }
+
+/* ---- Slide: ORBIT ------------------------------------------------------- */
+
+.viz-orbit {
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.viz-orbit .viz-flow {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.orbit-offline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-2);
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--border-medium);
+  border-radius: 999px;
+}

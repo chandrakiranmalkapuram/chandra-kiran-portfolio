@@ -9,6 +9,7 @@ import {
   Mail,
   Map,
   MessageSquare,
+  Orbit,
   ScanLine
 } from 'lucide-react';
 import { GithubIcon } from './Icons';
@@ -25,7 +26,8 @@ const icons: Record<ProjectIcon, React.FC<{ size?: number }>> = {
   chat: MessageSquare,
   map: Map,
   eye: Eye,
-  mail: Mail
+  mail: Mail,
+  orbit: Orbit
 };
 
 interface ProjectsProps {
