@@ -263,8 +263,38 @@ a {
   transform: translateY(-2px);
 }
 
+.profile-cv {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding: 0.65rem 1.2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0b0c10;
+  background-color: var(--accent-1);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background-color var(--transition-fast), translate var(--transition-fast);
+}
+
+.profile-cv:hover {
+  background-color: var(--accent-2);
+  translate: 0 -2px;
+}
+
+.profile-cv-meta {
+  font-size: 0.7rem;
+  font-weight: 700;
+  opacity: 0.6;
+}
 
 @media (max-width: 960px) {
+  .profile-cv {
+    justify-self: start;
+    margin-top: 0.75rem;
+  }
   .profile-card {
     position: relative;
     top: 0;

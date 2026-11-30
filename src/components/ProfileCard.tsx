@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, MapPin, Zap } from 'lucide-react';
+import { Download, Mail, MapPin, Zap } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import { personalInfo } from '../data/portfolioData';
 
@@ -49,6 +49,12 @@ export const ProfileCard: React.FC = () => {
           <Mail size={19} aria-hidden="true" />
         </a>
       </div>
+
+      <a className="profile-cv" href={personalInfo.cv} download>
+        <Download size={16} aria-hidden="true" />
+        Download CV
+        <span className="profile-cv-meta">PDF</span>
+      </a>
     </aside>
   );
 };

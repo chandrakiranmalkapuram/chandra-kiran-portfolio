@@ -508,6 +508,7 @@ function generateHomepage() {
             <a href="${personalInfo.socials.linkedin}">LinkedIn</a>
             <a href="mailto:${personalInfo.email}">Email</a>
           </div>
+          <a class="profile-cv" href="${personalInfo.cv}" download>Download CV (PDF)</a>
         </aside>
         <div class="home-main">
           <section id="hero" class="home-section hero" aria-labelledby="hero-title">
