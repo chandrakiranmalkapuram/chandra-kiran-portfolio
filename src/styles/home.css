@@ -1452,3 +1452,175 @@ html.lenis body {
 .signin-buttons.single {
   grid-template-columns: minmax(0, 1fr);
 }
+
+/* ---- Slides: location recovery, retinopathy, invitation ----------------- */
+
+.viz-recovery {
+  gap: 1rem;
+}
+
+.recovery-input {
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.5rem 0.8rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+}
+
+.recovery-list {
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.recovery-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.recovery-list .recovery-top {
+  border-color: var(--accent-2);
+}
+
+.recovery-code {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.recovery-score {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.recovery-top .recovery-score {
+  color: var(--accent-2);
+}
+
+.viz-fusion {
+  gap: 1rem;
+}
+
+.fusion-models {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.fusion-model {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 0.35rem 0.8rem;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+}
+
+.fusion-merge {
+  transform: rotate(90deg);
+}
+
+.fusion-result {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-inverse);
+  background-color: var(--accent-1);
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-md);
+}
+
+.viz-invite {
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.invite-card {
+  position: relative;
+  width: 15rem;
+  max-width: 100%;
+  padding: 1.1rem 1rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  text-align: center;
+  color: #5a1d1d;
+  background: linear-gradient(135deg, #f7d88c, #e7b25a);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.invite-small {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.invite-big {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.invite-scratch {
+  /* silver scratch layer, partly scratched away */
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #c9ccd3, #9ea3ad);
+  -webkit-mask: linear-gradient(115deg, transparent 0 46%, #000 46.5%);
+  mask: linear-gradient(115deg, transparent 0 46%, #000 46.5%);
+}
+
+@media (max-width: 480px) {
+  .recovery-input {
+    font-size: 1.1rem;
+  }
+  .recovery-code {
+    font-size: 0.95rem;
+  }
+}
+
+.recovery-input,
+.recovery-code,
+.fusion-model,
+.fusion-result {
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .viz-recovery,
+  .viz-fusion {
+    gap: 0.5rem;
+  }
+  .viz-recovery .viz-label {
+    display: none;
+  }
+  .recovery-input {
+    padding: 0.4rem 0.5rem;
+  }
+  .recovery-list li {
+    gap: 0.4rem;
+    padding: 0.4rem 0.55rem;
+  }
+  .recovery-score {
+    font-size: 0.68rem;
+  }
+  .fusion-model {
+    font-size: 0.78rem;
+    padding: 0.3rem 0.65rem;
+  }
+  .fusion-result {
+    font-size: 0.85rem;
+    padding: 0.6rem 0.75rem;
+  }
+}
