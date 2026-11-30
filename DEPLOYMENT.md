@@ -159,12 +159,11 @@ it only has to be on a domain with Email Routing turned on.
 4. Register, then **Generate a new client secret**. Copy the **Client ID** and **secret**.
 
 ### Step 7.4: Save the secrets in Cloudflare
-Run these from the project folder; each one asks you to paste the value:
+The GitHub **Client ID** is public, so it lives in `wrangler.jsonc` under `vars` (update it there if you create a new GitHub app). Everything else is a secret. Run these from the project folder; each one asks you to paste the value:
 
 ```bash
 npx wrangler secret put GOOGLE_CLIENT_ID
 npx wrangler secret put GOOGLE_CLIENT_SECRET
-npx wrangler secret put GITHUB_CLIENT_ID
 npx wrangler secret put GITHUB_CLIENT_SECRET
 openssl rand -base64 48 | npx wrangler secret put SESSION_SECRET
 ```

@@ -26,10 +26,12 @@
   ],
   "vars": {
     "CONTACT_FROM": "contact@chandrakiran.dev",
-    "CONTACT_TO": "chandrakiranmalkapuram@gmail.com"
+    "CONTACT_TO": "chandrakiranmalkapuram@gmail.com",
+    // OAuth client IDs are public (they appear in the sign-in URL), so they live here
+    "GITHUB_CLIENT_ID": "Ov23liJDNlXReKd7Avlp"
   },
   // Secrets (set with `npx wrangler secret put NAME`, never committed):
-  //   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, SESSION_SECRET
+  //   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GITHUB_CLIENT_SECRET, SESSION_SECRET
   "services": [
     {
       "binding": "CHECK_CHARACTER",
