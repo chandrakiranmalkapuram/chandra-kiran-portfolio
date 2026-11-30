@@ -10,25 +10,25 @@ import type { PersonalInfo, Project, Tool, ExperienceItem, EducationItem } from 
 export const personalInfo: PersonalInfo = {
   name: 'Chandra Kiran Malkapuram',
   preferredName: 'Chandra Kiran',
-  title: 'AI & Cloud / DevOps Engineer',
+  title: 'DevOps Engineer · Microsoft Azure · CI/CD · Docker',
   heroTitle: ['Cloud & DevOps', 'Engineer'],
-  cardBio: 'A cloud & DevOps engineer in London who builds practical tools with AI.',
+  cardBio: 'A DevOps engineer in London with 2+ years running production apps on Azure.',
   statement:
-    'I take software from “it works on my laptop” to running reliably in the cloud — automated builds and tests, small secure containers, and clear documentation so the next person can pick it up. Alongside that, I build practical AI tools for everyday problems in retail and warehouse work.',
+    'I take software from “it works on my laptop” to running reliably in the cloud — automated builds and tests, small secure containers, separate dev, staging and production environments, and clear documentation so the next person can pick it up. Alongside that, I build practical tools for everyday problems in retail and warehouse work.',
   intro:
-    'I build and deploy cloud software and practical AI tools — from automated release pipelines on Microsoft Azure to web apps used on warehouse floors. Currently studying for an MSc in Cloud Computing at the University of East London.',
+    'I have spent 2+ years deploying and running production web apps on Microsoft Azure — CI/CD pipelines with GitHub Actions, Docker containers, and monitoring. I also build tools used on real warehouse floors. Currently studying for an MSc in Cloud Computing at the University of East London.',
   photo: '/images/chandrakiran.jpg',
   domain: 'chandrakiran.dev',
   email: 'chandrakiranmalkapuram@gmail.com',
   location: 'London, UK',
   stats: [
-    { value: '7', label: 'Projects built' },
+    { value: '2+', label: 'Years running apps on Azure' },
     { value: '23', label: 'Languages in a product I deployed' },
-    { value: '80+', label: 'Automated tests in my live tool' }
+    { value: '300+', label: 'Automated tests in my live tool' }
   ],
   focus: [
     { title: 'Cloud & DevOps', text: 'Azure, Docker, GitHub Actions', href: '#experience', tone: 'violet' },
-    { title: 'Applied AI tools', text: 'Gemini, Grok, answers grounded in real data', href: '#projects', tone: 'mint' }
+    { title: 'Tools people use', text: 'Live on Cloudflare Workers, tested and maintained', href: '#projects', tone: 'mint' }
   ],
   socials: {
     github: 'https://github.com/chandrakiranmalkapuram',
@@ -51,8 +51,8 @@ export const projects: Project[] = [
     problem:
       'In noisy stockrooms, similar-sounding letters get misheard, so items are picked from the wrong shelf.',
     solution:
-      'Type any shelf location to get its check letter instantly, spoken aloud in the NATO alphabet. Staff can also report letters that sound too alike.',
-    tags: ['React', 'TypeScript', 'Supabase', 'Web Speech API', '80+ tests'],
+      'Type any of 67,600 shelf locations to get its check letter instantly, spoken aloud in the NATO alphabet. Staff can also report letters that sound too alike.',
+    tags: ['React', 'TypeScript', 'Cloudflare Workers', 'Supabase', '300+ tests'],
     liveUrl: 'https://chandrakiran.dev/checkcharacter/',
     guideUrl: '/articles/check-character-calculation-algorithms/',
     githubUrl: 'https://github.com/chandrakiranmalkapuram/Argos-check-character'
@@ -85,6 +85,20 @@ export const projects: Project[] = [
       'A scheduling solver fills shifts while respecting rules like rest hours. Each organisation’s data is kept fully separate, behind secure sign-up and login.',
     tags: ['React', 'Python', 'FastAPI', 'PostgreSQL', 'Google OR-Tools'],
     githubUrl: 'https://github.com/chandrakiranmalkapuram/create-rota'
+  },
+  {
+    id: 'orbit',
+    icon: 'orbit',
+    title: 'ORBIT',
+    kind: 'Mac app',
+    featured: true,
+    visual: 'orbit',
+    summary: 'A private, offline Mac app that converts, compresses and unpacks files with a simple drag and drop.',
+    problem: 'Most quick file converters upload your photos and documents to someone else’s server.',
+    solution:
+      'Drop files onto a floating orb and pick an action — change image formats, combine photos into a PDF, or unzip safely. Everything runs on your Mac. GitHub Actions tests every change and publishes each release automatically.',
+    tags: ['Rust', 'Tauri', 'React', 'TypeScript', 'GitHub Actions'],
+    githubUrl: 'https://github.com/chandrakiranmalkapuram/orbit'
   },
   {
     id: 'retail-ai-assistant',
@@ -154,19 +168,48 @@ export const projects: Project[] = [
 export const experience: ExperienceItem[] = [
   {
     id: 'cerevyn',
-    role: 'DevOps / Cloud Engineering Intern',
+    role: 'DevOps Engineer Intern',
     company: 'Cerevyn Solutions',
-    location: 'Remote',
+    location: 'Hyderabad, India',
     period: 'Jun – Jul 2026',
     summary:
-      'Moved CerevakyaNet — a text-to-speech product covering 22 Indian languages and English — from manual deployments to automated releases on Microsoft Azure.',
+      'Global Internships Programme, T-Hub Hyderabad. Moved CerevakyaNet — a text-to-speech platform covering 22 Indian languages and English — from manual deployments to automated releases on Microsoft Azure.',
     achievements: [
-      'Built a GitHub Actions pipeline that tests, builds and deploys every change automatically.',
-      'Packaged the Python backend into small, hardened Docker images and ran them on Azure Container Apps.',
-      'Hosted the frontend on Azure Static Web Apps with a custom domain, HTTPS and secrets kept out of the code.',
+      'Built a seven-job GitHub Actions pipeline that tests, builds Docker images and deploys every change automatically.',
+      'Ran the services on Azure Container Apps (images in Azure Container Registry) and the frontend on Azure Static Web Apps, with a custom domain and HTTPS.',
+      'Packaged the Flask backend and React frontend with Docker and Docker Compose, using small multi-stage builds, non-root containers and no secrets in the code.',
       'Fixed database restore problems on Azure PostgreSQL and wrote the architecture and handover documentation.'
     ],
     technologies: ['Microsoft Azure', 'Docker', 'GitHub Actions', 'PostgreSQL', 'Linux']
+  },
+  {
+    id: 'argos',
+    role: 'Customer Advisor & Stockroom Team Lead (part-time)',
+    company: 'Argos',
+    location: 'UK',
+    period: 'Jun 2025 – Present',
+    summary: 'Leading stockroom tasks, stock checks and customer service alongside my MSc.',
+    achievements: [
+      'Noticed colleagues were picking from the wrong shelves when similar check letters were misheard on voice headsets.',
+      'Built and launched Check Character so they can confirm the right location in seconds.'
+    ],
+    technologies: []
+  },
+  {
+    id: 'retouch',
+    role: 'DevOps Engineer',
+    company: 'Retouch IT Services',
+    location: 'Hyderabad, India',
+    period: 'Feb 2023 – Mar 2025',
+    summary:
+      'Deployed and ran InfluMatch on Microsoft Azure — a platform that matches small local businesses with niche influencers, covering campaigns, messaging, analytics and payments.',
+    achievements: [
+      'Set up and maintained CI/CD pipelines that build, test and deploy the frontend and backend to Azure.',
+      'Managed separate development, staging and production environments, plus configuration, secrets and access control, so features shipped safely.',
+      'Supported the production rollout of sign-in, dashboards, campaigns, payments and subscriptions, and ran the real-time messaging and media upload infrastructure.',
+      'Looked after database setup and backups, and monitored performance and logs to fix production issues quickly.'
+    ],
+    technologies: ['Microsoft Azure', 'Docker', 'Git', 'CI/CD']
   }
 ];
 
@@ -189,7 +232,8 @@ export const education: EducationItem[] = [
     degree: 'MSc Cloud Computing',
     institution: 'University of East London',
     location: 'London, UK',
-    period: 'Expected Jan 2027'
+    period: 'Expected Jan 2027',
+    note: 'Modules: Cloud Computing, AI and Machine Learning, Big Data Analysis, Computer Security. Dissertation: a fused machine-learning framework for diabetic retinopathy.'
   },
   {
     id: 'jntu',

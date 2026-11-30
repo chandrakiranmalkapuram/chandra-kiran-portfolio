@@ -27,6 +27,7 @@ export const Experience: React.FC = () => {
           <li key={e.id} className="timeline-row" data-reveal style={delay(i, 120)}>
             <h3 className="row-title">{e.institution}</h3>
             <p className="timeline-role">{e.degree} · {e.location}</p>
+            {e.note && <p className="timeline-text">{e.note}</p>}
             <p className="timeline-date">{e.period}</p>
           </li>
         ))}

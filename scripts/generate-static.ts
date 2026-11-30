@@ -480,7 +480,6 @@ function generateTermsPage() {
 function generateHomepage() {
   // Built from the same data as the React homepage so the two never drift apart.
   const e = escapeHtml;
-  const job = experience[0];
   const title = (bright: string, dim: string, id: string, tag = 'h2') =>
     `<${tag} id="${id}" class="big-title"><span class="big-title-bright">${e(bright)}</span> <span class="big-title-dim">${e(dim)}</span></${tag}>`;
 
@@ -544,14 +543,15 @@ function generateHomepage() {
           <section id="experience" class="home-section" aria-labelledby="experience-title">
             ${title('Work &', 'Education', 'experience-title')}
             <ul class="row-list">
+              ${experience.map((job) => `
               <li class="timeline-row">
                 <h3 class="row-title">${e(job.company)}</h3>
                 <p class="timeline-role">${e(job.role)} · ${e(job.location)}</p>
                 <p class="timeline-text">${e(job.summary)}</p>
                 <ul class="timeline-points">${job.achievements.map((a) => `<li>${e(a)}</li>`).join('')}</ul>
                 <p class="timeline-date">${e(job.period)}</p>
-              </li>
-              ${education.map((ed) => `<li class="timeline-row"><h3 class="row-title">${e(ed.institution)}</h3><p class="timeline-role">${e(ed.degree)} · ${e(ed.location)}</p><p class="timeline-date">${e(ed.period)}</p></li>`).join('')}
+              </li>`).join('')}
+              ${education.map((ed) => `<li class="timeline-row"><h3 class="row-title">${e(ed.institution)}</h3><p class="timeline-role">${e(ed.degree)} · ${e(ed.location)}</p>${ed.note ? `<p class="timeline-text">${e(ed.note)}</p>` : ''}<p class="timeline-date">${e(ed.period)}</p></li>`).join('')}
             </ul>
           </section>
 

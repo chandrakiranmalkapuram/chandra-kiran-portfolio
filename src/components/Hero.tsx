@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Cloud, Bot } from 'lucide-react';
+import { ArrowUpRight, Cloud, Wrench } from 'lucide-react';
 import { BigTitle } from './BigTitle';
 import { CountUp } from './motion/CountUp';
 import { ScrollText } from './motion/ScrollText';
@@ -31,7 +31,7 @@ export const Hero: React.FC = () => {
         <div className="focus-grid">
           {personalInfo.focus.map((f, i) => (
             <a key={f.title} href={f.href} className={`focus-card focus-${f.tone}`} data-reveal style={delay(i, 150, 650)}>
-              {f.tone === 'violet' ? <Cloud size={26} aria-hidden="true" /> : <Bot size={26} aria-hidden="true" />}
+              {f.tone === 'violet' ? <Cloud size={26} aria-hidden="true" /> : <Wrench size={26} aria-hidden="true" />}
               <span className="focus-title">{f.title}</span>
               <span className="focus-text">{f.text}</span>
               <span className="focus-arrow" aria-hidden="true">
