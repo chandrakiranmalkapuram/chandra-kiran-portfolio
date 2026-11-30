@@ -63,6 +63,8 @@ export interface PersonalInfo {
   statement: string;
   intro: string;
   photo: string;
+  /** Downloadable CV (PDF in /public) */
+  cv: string;
   domain: string;
   email: string;
   location: string;

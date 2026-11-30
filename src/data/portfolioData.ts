@@ -18,6 +18,7 @@ export const personalInfo: PersonalInfo = {
   intro:
     'I have spent 2+ years deploying and running production web apps on Microsoft Azure — CI/CD pipelines with GitHub Actions, Docker containers, and monitoring. I also build tools used on real warehouse floors. Currently studying for an MSc in Cloud Computing at the University of East London.',
   photo: '/images/chandrakiran.jpg',
+  cv: '/Chandra_Kiran_Malkapuram_CV.pdf',
   domain: 'chandrakiran.dev',
   email: 'chandrakiranmalkapuram@gmail.com',
   location: 'London, UK',
