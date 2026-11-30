@@ -47,6 +47,8 @@ export const Contact: React.FC = () => {
     return (auth && AUTH_NOTICES[auth]) || null;
   });
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
+  // Which sign-in providers are configured on the server (both assumed until we hear otherwise)
+  const [providers, setProviders] = useState({ google: true, github: true });
 
   // Who is signed in? Also handle coming back from Google/GitHub.
   useEffect(() => {
@@ -58,6 +60,13 @@ export const Contact: React.FC = () => {
       window.history.replaceState(null, '', '/#contact');
       setTimeout(() => scrollToTarget('#contact', true), 120);
     }
+
+    fetch('/api/auth/status')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { google?: boolean; github?: boolean } | null) => {
+        if (data && typeof data.google === 'boolean') setProviders({ google: data.google, github: Boolean(data.github) });
+      })
+      .catch(() => undefined);
 
     fetch('/api/auth/me', { credentials: 'same-origin' })
       .then((res) => (res.ok ? res.json() : null))
@@ -179,16 +188,27 @@ export const Contact: React.FC = () => {
                 So I can reply to you (and keep spam out), please confirm who you are. Your message will be waiting
                 when you come back.
               </p>
-              <div className="signin-buttons">
-                <button type="button" className="btn-provider" onClick={() => signIn('google')}>
-                  <GoogleMark />
-                  Continue with Google
-                </button>
-                <button type="button" className="btn-provider" onClick={() => signIn('github')}>
-                  <GithubIcon size={18} />
-                  Continue with GitHub
-                </button>
-              </div>
+              {providers.google || providers.github ? (
+                <div className={`signin-buttons ${providers.google && providers.github ? '' : 'single'}`}>
+                  {providers.google && (
+                    <button type="button" className="btn-provider" onClick={() => signIn('google')}>
+                      <GoogleMark />
+                      Continue with Google
+                    </button>
+                  )}
+                  {providers.github && (
+                    <button type="button" className="btn-provider" onClick={() => signIn('github')}>
+                      <GithubIcon size={18} />
+                      Continue with GitHub
+                    </button>
+                  )}
+                </div>
+              ) : (
+                <p className="form-error">
+                  Sign-in isn’t available right now. Please email me at{' '}
+                  <a href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a>.
+                </p>
+              )}
             </div>
           ) : (
             <button type="submit" className="btn-submit" disabled={status.kind === 'sending'}>
@@ -204,7 +224,17 @@ export const Contact: React.FC = () => {
           )}
 
           {!askSignIn && !visitor && (
-            <p className="form-note">You’ll be asked to sign in with Google or GitHub so I can reply.</p>
+            <p className="form-note">
+              You’ll be asked to sign in
+              {providers.google && providers.github
+                ? ' with Google or GitHub'
+                : providers.github
+                  ? ' with GitHub'
+                  : providers.google
+                    ? ' with Google'
+                    : ''}{' '}
+              so I can reply.
+            </p>
           )}
         </form>
       )}
