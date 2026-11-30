@@ -346,7 +346,7 @@ function generatePrivacyPage() {
         </nav>
         <header class="article-header">
           <h1 class="article-title">Privacy Policy</h1>
-          <p class="article-subtitle">Last Updated: 16 October 2026 · Effective Date: 16 October 2026</p>
+          <p class="article-subtitle">Last Updated: 30 November 2026 · Effective Date: 30 November 2026</p>
         </header>
         <article class="article-body">
           <section class="article-section">
@@ -368,7 +368,7 @@ function generatePrivacyPage() {
           </section>
           <section class="article-section">
             <h2>4. Cookies and Tracking Technologies</h2>
-            <p><strong>The portfolio website itself does not set any first-party or third-party cookies.</strong> No analytics tracking suites (such as Google Analytics) are loaded on this portfolio.</p>
+            <p><strong>The Website sets cookies only when you sign in to use the contact form.</strong> These are strictly necessary, first-party cookies: a short-lived security cookie during sign-in and a signed session cookie (up to 2 hours) holding the name and verified email address received from Google or GitHub. Messages are emailed directly and not stored. No analytics tracking suites (such as Google Analytics) are loaded on this portfolio.</p>
           </section>
           <section class="article-section">
             <h2>5. Data Controller &amp; Your Rights</h2>

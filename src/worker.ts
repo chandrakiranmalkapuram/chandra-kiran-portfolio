@@ -1,4 +1,6 @@
-export interface Env {
+import { handleContactApi, type ContactEnv } from './server/contact';
+
+export interface Env extends ContactEnv {
   ASSETS: {
     fetch: (request: Request | string) => Promise<Response>;
   };
@@ -42,7 +44,12 @@ export default {
       return handleCheckCharacterProxy(request, url, upstreamOrigin, env.CHECK_CHARACTER);
     }
 
-    // 3. Fallback: serve existing portfolio static assets with SPA routing
+    // 3. Contact form: sign-in and message sending
+    if (url.pathname.startsWith('/api/')) {
+      return handleContactApi(request, env, url);
+    }
+
+    // 4. Fallback: serve existing portfolio static assets with SPA routing
     return env.ASSETS.fetch(request);
   },
 };
